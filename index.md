@@ -31,9 +31,7 @@ This investigation uses data from the 2019 World Happiness Report, containing 15
 - Generosity
 - Perceptions of corruption
 
-Using Python and K-Means clustering, countries are grouped based on similarities across these indicators. The variables are standardized before implementing the model to prevent differences in numerical scales from disproportionately influencing cluster assignments.
-
-The baseline model contains three clusters, while the modified model contains four. Additional model specifications containing between two and eight clusters are examined to evaluate the sensitivity and reliability of the results.
+Using Python and K-Means clustering, countries are grouped based on similarities across these indicators. The variables are standardized before implementing the model to prevent differences in numerical scales from disproportionately influencing cluster assignments. Before implementing the model, the six indicators are standardized to prevent variables with larger numerical scales from disproportionately influencing cluster assignments. The baseline model separates countries into three clusters, while the modified model separates countries into four clusters. Additional validation methods are used to evaluate the reliability and sensitivity of these results. The analysis assumes that the six standardized indicators are relevant measures of country-level well-being and assigns them equal weighting in the distance calculation. The purpose of this investigation is to identify descriptive patterns rather than establish causal relationships.
 
 ## My Contributions
 
@@ -61,7 +59,7 @@ The baseline model divided 156 countries into three groups containing 82, 46, an
 
 ![Baseline Cluster Distribution](baseline_clusters.png)
 
-These groups demonstrate differences in GDP per capita, social support, and healthy life expectancy.
+Overall, the baseline model demonstrates how countries can be grouped based on similarities in their economic and social conditions rather than exclusively through their happiness rankings, demonstrating differences in GDP per capita, social support, and healthy life expectancy. Unlike predictive models, K-means clustering focuses on identifying underlying patterns and similarities within the dataset. 
 
 ### Four-Cluster Extension
 
@@ -85,25 +83,21 @@ Several validation methods were implemented to evaluate the reliability of the c
 
 ![Silhouette Scores by Number of Clusters](silhouette_scores.png)
 
-The three-cluster model achieved the highest silhouette score among the seven specifications examined and produced identical country groupings across the five tested random states.
-
-Although the four-cluster model provides additional economic detail, the three-cluster model demonstrates stronger overall separation and initialization stability.
+The three-cluster model achieved the highest silhouette score among the seven specifications examined and produced identical country groupings across the five tested random states. Although the four-cluster model provides additional economic detail, the three-cluster model demonstrates stronger overall separation and initialization stability. Nevertheless, the four-cluster model remains economically useful because it identifies additional differences in freedom and generosity that are less apparent in the baseline model. These findings establish internal consistency and initialization stability within the selected dataset but don't establish causal relationships or guarantee that the results would remain unchanged using alternative indicators or data from different years.
 
 ## Conclusions and Economic Implications
 
-The results demonstrate a trade-off between computational reliability and economic detail. Increasing model complexity does not necessarily improve clustering performance, even when it reveals additional economic insights.
+The results show that K-Means clustering can be used to identify meaningful similarities and differences among countries based on multiple economic and social indicators. While the baseline model identified three broad groups differentiated by GDP per capita, social support, and healthy life expectancy, the four-cluster model revealed additional patterns that were less apparent in the baseline analysis. Specifically, the modified model identified a group of 27 countries characterized by relatively moderate GDP per capita and healthy life expectancy indicators but comparatively higher freedom and generosity indicators than another group with stronger economic indicators. These findings suggest that economic development is multidimensional and that stronger economic performance does not necessarily correspond to stronger outcomes across every dimension of well-being.
 
-From a development economics perspective, this investigation highlights the importance of considering multiple dimensions of well-being rather than relying exclusively on traditional economic indicators.
+From a development economics perspective, the results demonstrate the limitations of evaluating countries exclusively through GDP per capita. Countries with similar levels of economic development might experience different institutional and social conditions, while countries with different economic conditions might share similarities across other sectors of well-being. Therefore, clustering may provide a useful preliminary method for identifying groups of countries that experience similar development challenges. Such comparisons could help researchers investigate why certain countries demonstrate relatively stronger social outcomes despite comparatively lower economic indicators.
 
-The three-cluster model is preferred for broadly classifying countries based on their economic and social characteristics, while the four-cluster model remains a useful exploratory extension.
+Ultimately, the results demonstrate a trade-off between computational reliability and economic detail. Although increasing the number of clusters from three to four revealed additional patterns in freedom and generosity, the validation results indicate that the three-cluster model provides stronger overall separation and greater initialization stability. Because of this, the three-cluster model is preferred for broadly classifying countries based on their economic and social characteristics, while the four-cluster model remains a useful exploratory extension for examining more specific dimensions of well-being. Increasing model complexity does not necessarily improve statistical performance, even when it provides additional economic insights.
 
 ## Limitations and Future Research
 
-The analysis is limited to six country-level indicators and does not account for differences in income inequality, educational access, employment opportunities, or other factors that may influence development.
+One important limitation is that the analysis considers only six indicators. Other factors, such as income inequality, educational attainment, employment opportunities, and political stability, may also influence country-level development and individual well-being. Additionally, standardization gives each indicator equal weighting in the distance calculation, which may not accurately reflect its relative economic or social importance. K-Means clustering is also sensitive to the selected number of clusters, potential outliers, and the characteristics of the underlying data. The use of country-level observations may conceal substantial inequalities and differences among individuals within each country.
 
-Additionally, the analysis relies on data from the 2019 World Happiness Report and does not capture subsequent economic and social changes.
-
-The results are descriptive rather than causal. Future research could incorporate additional indicators and examine country groupings across multiple years to better understand changes in global development.
+The analysis relies on data from the 2019 World Happiness Report and, in return, does not capture subsequent economic and social changes. Furthermore, the results are descriptive rather than causal and shouldn’t be interpreted as evidence that any individual indicator directly causes improvements in happiness or economic development. Future research could expand the analysis by incorporating additional indicators related to educational access, income inequality, institutional quality, and poverty. Examining data across multiple years could also help determine whether countries remain in similar groups over time or experience changes in their economic and social characteristics. Overall, this project demonstrates how computational methods can complement traditional economic analysis by identifying multidimensional patterns that may not be apparent when examining individual indicators independently.
 
 ## Original Research and Data Sources
 
@@ -122,7 +116,7 @@ This project builds upon Khadija Faisal's open-source World Happiness Segmentati
 
 **Tools and Libraries:** Jupyter Notebook, Pandas, NumPy, Matplotlib, and Scikit-learn.
 
-Generative AI was used to assist with code development, debugging, validation methods, and written analysis. Additional details are provided in the AI Use Log within the final Jupyter Notebook.
+Generative AI was used to assist with debugging, and written analysis. Additional details are provided in the AI Use Log within the final Jupyter Notebook.
 
 ---
 
